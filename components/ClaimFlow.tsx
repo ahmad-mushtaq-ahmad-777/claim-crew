@@ -883,6 +883,9 @@ function SendPanel({
         <div className="mt-1 text-base text-slate-300">
           Both attachments (original receipt and filled expense sheet) were included.
         </div>
+        <div className="mt-1 text-base text-slate-400">
+          Don&apos;t see it? Check your Spam or Promotions folder, since the sender is a demo address.
+        </div>
       </section>
     );
   }
