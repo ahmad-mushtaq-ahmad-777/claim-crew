@@ -29,14 +29,14 @@ type Sample = {
 };
 const SAMPLES: Sample[] = [
   {
-    file: "stormfiber-payment-receipt.pdf",
+    file: "exampleprovider-payment-receipt.pdf",
     kind: "Internet bill",
-    title: "StormFiber payment receipt",
+    title: "ExampleProvider payment receipt",
     tag: "Clean claim",
     tone: "happy",
   },
   {
-    file: "stormfiber-missing-holder.pdf",
+    file: "exampleprovider-missing-holder.pdf",
     kind: "Internet bill",
     title: "Account holder missing",
     tag: "Retries, then rejected",
