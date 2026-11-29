@@ -86,7 +86,7 @@ The **orchestrator** (`lib/orchestrator.ts`) is deterministic by design: it runs
 
 ## Try It
 
-Sample receipts (all made-up) are on the landing page, covering a clean claim, retry then reject, retry then recover, and an immediate reject. Receipts can be dragged in (JPG, PNG, WebP, HEIC or PDF, up to 4 MB), and a running claim can be stopped. The email is sent from a demo Gmail address, so if it doesn't appear in your inbox, check Spam or Promotions.
+Sample receipts (all made-up) are on the landing page, covering a clean claim, retry then reject, retry then recover, and an immediate reject. Receipts can be dragged in (JPG, PNG, WebP or PDF, up to 4 MB), and a running claim can be stopped. The email is sent from a demo Gmail address, so if it doesn't appear in your inbox, check Spam or Promotions.
 
 ## Stack
 

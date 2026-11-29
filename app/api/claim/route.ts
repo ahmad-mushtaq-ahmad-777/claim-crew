@@ -10,8 +10,6 @@ const ALLOWED_TYPES = [
   "image/jpeg",
   "image/png",
   "image/webp",
-  "image/heic",
-  "image/heif",
   "application/pdf",
 ];
 
@@ -29,7 +27,7 @@ export async function POST(request: Request) {
   }
   if (!ALLOWED_TYPES.includes(receipt.type)) {
     return Response.json(
-      { error: "Receipt must be a JPG, PNG, WebP, HEIC or PDF file" },
+      { error: "Receipt must be a JPG, PNG, WebP or PDF file" },
       { status: 415 },
     );
   }

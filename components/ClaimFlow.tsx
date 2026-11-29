@@ -69,8 +69,6 @@ const ALLOWED_TYPES = [
   "image/jpeg",
   "image/png",
   "image/webp",
-  "image/heic",
-  "image/heif",
   "application/pdf",
 ];
 const MAX_RECEIPT_BYTES = 4 * 1024 * 1024;
@@ -316,7 +314,7 @@ export default function ClaimFlow() {
         finished = true;
         setError({
           message: data?.error ?? "The agents could not start.",
-          hint: "Check that your file is a JPG, PNG, WebP, HEIC or PDF under 4 MB, then try again.",
+          hint: "Check that your file is a JPG, PNG, WebP or PDF under 4 MB, then try again.",
         });
         return;
       }
@@ -407,13 +405,9 @@ export default function ClaimFlow() {
   // Used by both the file picker and drag and drop: same checks as the server.
   function pickFile(picked: File | null) {
     if (!picked) return;
-    let f = picked;
-    // Some browsers give dropped HEIC photos an empty type.
-    if (!f.type && /\.(heic|heif)$/i.test(f.name)) {
-      f = new File([f], f.name, { type: "image/heic" });
-    }
+    const f = picked;
     if (!ALLOWED_TYPES.includes(f.type)) {
-      setFileError("That file type isn't supported. Use a JPG, PNG, WebP, HEIC or PDF.");
+      setFileError("That file type isn't supported. Use a JPG, PNG, WebP or PDF.");
       return;
     }
     if (f.size > MAX_RECEIPT_BYTES) {
@@ -468,10 +462,10 @@ export default function ClaimFlow() {
                 ? "Drop it here"
                 : file
                   ? "Drop a new receipt or click to change"
-                  : "Drag a receipt here or click to choose (JPG, PNG, WebP, HEIC or PDF, up to 4 MB)"}
+                  : "Drag a receipt here or click to choose (JPG, PNG, WebP or PDF, up to 4 MB)"}
               <input
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf"
+                accept="image/jpeg,image/png,image/webp,application/pdf"
                 className="hidden"
                 disabled={running}
                 onChange={(e) => {
@@ -528,11 +522,6 @@ export default function ClaimFlow() {
                   title="Receipt preview"
                   className="h-96 w-full rounded-lg border border-slate-600 bg-white"
                 />
-              ) : file.type === "image/heic" || file.type === "image/heif" ? (
-                <div className="flex h-40 items-center justify-center rounded-lg border border-slate-600 px-4 text-center text-base text-slate-300">
-                  HEIC photos can&apos;t be previewed in the browser, but the
-                  Reader can still process this file.
-                </div>
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

@@ -55,7 +55,7 @@ export function parseReaderOutput(text: string, config: ClaimConfig): ReaderResu
   return result;
 }
 
-// Photos and screenshots can be enhanced for a second look. PDFs and HEIC are read as they are.
+// Photos and screenshots can be enhanced for a second look. PDFs are read as they are.
 export function canEnhance(type: string): boolean {
   return /^image\/(jpeg|png|webp)$/.test(type);
 }
