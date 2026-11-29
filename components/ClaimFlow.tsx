@@ -1188,7 +1188,7 @@ function FieldsTable({ fields }: { fields: ReaderResult }) {
         })}
       </div>
       <div className="mt-3 text-base text-slate-400">
-        Fields below 70% confidence are sent back to the Reader by the Auditor.
+        Fields below 70% confidence (50% for the account holder name) are sent back to the Reader by the Auditor.
       </div>
     </div>
   );
